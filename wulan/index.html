@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Untuk Wulan</title>
+  <style>
+    :root {
+      --pink-1: #fff0f6;
+      --pink-2: #ffd6e7;
+      --pink-3: #ffadd2;
+      --pink-main: #ec4899;
+      --pink-deep: #be185d;
+      --pink-ink: #831843;
+      --muted: #6b4e5e;
+      --card: rgba(255, 255, 255, 0.9);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
+      background:
+        radial-gradient(circle at 12% 18%, #ffadd2 0%, transparent 42%),
+        radial-gradient(circle at 88% 82%, #fbcfe8 0%, transparent 44%),
+        linear-gradient(145deg, var(--pink-1), var(--pink-2));
+      color: var(--pink-ink);
+      overflow-x: hidden;
+    }
+
+    .petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .petal {
+      position: absolute;
+      bottom: -36px;
+      color: rgba(236, 72, 153, 0.28);
+      animation: drift linear infinite;
+      user-select: none;
+    }
+
+    @keyframes drift {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-112vh) translateX(26px) rotate(32deg);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 36px 28px 32px;
+      text-align: center;
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 24px 55px rgba(219, 39, 119, 0.18),
+        0 4px 16px rgba(244, 114, 182, 0.14);
+      animation: cardIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes cardIn {
+      from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 124px;
+      height: 124px;
+      margin: 0 auto 20px;
+      display: grid;
+      place-items: center;
+      animation: bob 3.8s ease-in-out infinite;
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #f9a8d4, #ec4899, #fce7f3, #f472b6, #f9a8d4);
+      animation: spin 7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .avatar {
+      position: relative;
+      z-index: 1;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #fce7f3;
+      border: 3.5px solid #fff;
+    }
+
+    .avatar svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #fce7f3;
+      color: var(--pink-deep);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--pink-ink);
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    .message {
+      font-size: 15.5px;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .divider {
+      width: 56px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f9a8d4, #ec4899, #f9a8d4);
+      margin: 18px auto;
+    }
+
+    .question {
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--pink-deep);
+      margin-bottom: 20px;
+      line-height: 1.45;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, #f472b6, #db2777);
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(219, 39, 119, 0.3);
+    }
+
+    .btn-yes:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 14px 26px rgba(219, 39, 119, 0.38);
+    }
+
+    .btn-later {
+      background: #fff;
+      color: var(--pink-deep);
+      border: 1.5px solid #f9a8d4;
+    }
+
+    .btn-later:hover {
+      background: #fdf2f8;
+      transform: translateY(-2px);
+    }
+
+    .reply {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+      border: 1px solid #fbcfe8;
+      color: var(--pink-ink);
+      font-size: 15px;
+      line-height: 1.7;
+      display: none;
+      animation: cardIn 0.45s ease both;
+    }
+
+    .reply.show {
+      display: block;
+    }
+
+    .burst {
+      position: fixed;
+      font-size: 20px;
+      pointer-events: none;
+      z-index: 10;
+      animation: popBurst 1s ease-out forwards;
+    }
+
+    @keyframes popBurst {
+      from {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.8);
+      }
+      to {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy)) scale(1.3);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .petals {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+
+  <main class="card">
+    <div class="avatar-wrap">
+      <div class="ring"></div>
+      <div class="avatar">
+        <svg viewBox="0 0 120 120" xmlns="http://w3.org" role="img" aria-label="Ilustrasi manis untuk Wulan">
+          <rect width="120" height="120" fill="#fce7f3" />
+          <circle cx="94" cy="26" r="14" fill="#fbcfe8" />
+          <path d="M22 120 C22 88, 98 88, 98 120 Z" fill="#ec4899" />
+          <path d="M48 91 L60 111 L72 91 Z" fill="#fff5f9" />
+          <path d="M26 58 C26 22, 94 22, 94 58 L97 93 C82 99, 38 99, 23 93 Z" fill="#500724" />
+          <ellipse cx="60" cy="58" rx="22" ry="25" fill="#f7d7c4" />
+          <circle cx="52" cy="56" r="2.6" fill="#2d1422" />
+          <circle cx="68" cy="56" r="2.6" fill="#2d1422" />
+          <ellipse cx="46" cy="63" rx="4.2" ry="2.3" fill="#f472b6" opacity="0.7" />
+          <ellipse cx="74" cy="63" rx="4.2" ry="2.3" fill="#f472b6" opacity="0.7" />
+          <path d="M52 68 Q60 75 68 68" stroke="#be185d" stroke-width="2.5" fill="none" stroke-linecap="round" />
+        </svg>
+      </div>
+    </div>
+
+    <span class="tag">Khusus buat kamu</span>
+    <h1>Hai, Wulan</h1>
+
+    <p class="message">
+      Aku nggak pandai merangkai kata yang ribet, jadi aku tulis sejujurnya saja.
+      Dari sekian banyak hal yang lewat setiap hari, ngobrol sama kamu selalu jadi bagian yang paling aku tunggu.
+    </p>
+
+    <p class="message">
+      Makin lama aku sadar, rasaku ke kamu bukan cuma sekadar senang berteman.
+      Aku sayang sama kamu, dan aku pengin ada di sampingmu lebih dari biasanya.
+    </p>
+
+    <div class="divider"></div>
+
+    <p class="question">Wulan, mau nggak jadi pacarku?</p>
+
+    <div class="actions">
+      <button class="btn-yes" id="yesBtn" type="button">Mau, aku juga sayang</button>
+      <button class="btn-later" id="laterBtn" type="button">Kita ngobrol pelan-pelan</button>
+    </div>
+
+    <div class="reply" id="replyBox" role="status" aria-live="polite"></div>
+  </main>
+
+  <script>
+    const petals = document.getElementById("petals");
+    const icons = ["❤", "♡", "✿"];
+    for (let i = 0; i < 18; i++) {
+      const span = document.createElement("span");
+      span.className = "petal";
+      span.textContent = icons[i % icons.length];
+      span.style.left = `${(i * 5.8) % 100}%`;
+      span.style.fontSize = `${14 + (i % 4) * 6}px`;
+      span.style.animationDuration = `${7.5 + (i % 5) * 2}s`;
+      span.style.animationDelay = `${(i % 6) * 1.1}s`;
+      petals.appendChild(span);
+    }
+
+    function spawnHearts(originEl) {
+      const rect = originEl.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      for (let i = 0; i < 12; i++) {
+        const angle = (Math.PI * 2 * i) / 12;
+        const dist = 55 + (i % 3) * 28;
+        const h = document.createElement("span");
+        h.className = "burst";
+        h.textContent = "❤";
+        h.style.color = i % 2 === 0 ? "#ec4899" : "#f472b6";
+        h.style.left = `${cx}px`;
+        h.style.top = `${cy}px`;
+        h.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+        h.style.setProperty("--dy", `${Math.sin(angle) * dist - 20}px`);
+        document.body.appendChild(h);
+        h.addEventListener("animationend", () => h.remove());
+      }
+    }
+
+    const replyBox = document.getElementById("replyBox");
+    const yesBtn = document.getElementById("yesBtn");
+    const laterBtn = document.getElementById("laterBtn");
+
+    yesBtn.addEventListener("click", () => {
+      spawnHearts(yesBtn);
+      replyBox.textContent = "Makasih banyak ya, Wulan. Rasanya lega dan senang banget akhirnya bisa bilang ini langsung ke kamu.";
+      replyBox.classList.add("show");
+    });
+
+    laterBtn.addEventListener("click", () => {
+      replyBox.textContent = "Nggak apa-apa sama sekali, Wulan. Ambil waktu yang kamu butuh, aku tetap hargai jawaban dan perasaanmu.";
+      replyBox.classList.add("show");
+    });
+  </script>
+</body>
+</html>
